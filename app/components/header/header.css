@@ -1,0 +1,88 @@
+.top-header{
+    background-color: #162A41;
+    color: #fff;
+    display: flex;
+    justify-content: space-around;
+    font-size: 18px;
+}
+.top-info{
+    display: flex;
+    align-items: center;
+    gap: 2%;
+}
+
+.top-info div{
+    display: flex;
+}
+
+.header-number{
+    width: 151px;
+}
+
+.header-mail{
+ width: 218px;
+}
+
+.header-login{
+    width: 85px;
+}
+
+.header-login img{
+    width: 18px;
+    height: 18px;
+    margin-right: 5%;
+}
+
+
+.header-number img{
+    width: 22px;
+    height: 22px;
+    align-self: center;
+     margin-right: 2%;
+}
+
+.header-mail img{
+    width: 22px;
+    height: 22px;
+    align-self: center;
+    margin-right: 1%;
+}
+
+
+
+.top-header div a p {
+  color: #fff;
+}
+
+.top-header div a{
+    display: flex;
+    align-items: center;
+}
+
+.bottom-header{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.bottom-header h3{
+    display: flex;
+    gap: 3%;
+    width: 296px;
+}
+.bottom-header h3 p{
+    margin-bottom: 0;
+}
+
+.bottom-header ul{
+    width: 509px;
+    display: flex;
+    justify-content: space-evenly;
+    list-style: none;
+}
+
+.bottom-header ul a{
+    color: #333333;
+    text-decoration: none;
+}
+
