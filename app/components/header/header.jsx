@@ -1,12 +1,40 @@
+"use client";
+
 import "./header.css"
 import Link from "next/link"
 import Image from "next/image"
+import { useSyncExternalStore } from "react"
+import { AUTH_CHANGE_EVENT, notifyAuthChange } from "../../lib/auth"
 import headerPhone from "../../../images/header-phone.png"
 import headerPlane from "../../../images/header-plane.png"
 import userIcon from "../../../images/user-icon.png"
 import dinMaeglerImage from "../../../images/din-maegler.jpg"
 
+function subscribeToAuthChanges(callback) {
+   window.addEventListener(AUTH_CHANGE_EVENT, callback)
+   return () => window.removeEventListener(AUTH_CHANGE_EVENT, callback)
+}
+
+function getIsLoggedIn() {
+   return Boolean(sessionStorage.getItem("authToken"))
+}
+
+function getServerIsLoggedIn() {
+   return false
+}
+
 export default function Header() {
+   const isLoggedIn = useSyncExternalStore(
+      subscribeToAuthChanges,
+      getIsLoggedIn,
+      getServerIsLoggedIn
+   )
+
+   function handleLogout() {
+      sessionStorage.removeItem("authToken")
+      notifyAuthChange()
+   }
+
    return (
       <article className="header-article">
          <article className="top-header">
@@ -21,9 +49,12 @@ export default function Header() {
                </div>
             </div>
             <div className="header-login">
-               <Link href="/Login">
+               <Link
+                  href="/login"
+                  onClick={isLoggedIn ? handleLogout : undefined}
+               >
                   <Image src={userIcon} alt="person" />
-                  <p>Log ind</p>
+                  <p>{isLoggedIn ? "Log ud" : "Log ind"}</p>
                </Link>
             </div>
          </article>
