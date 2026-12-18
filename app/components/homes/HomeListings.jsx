@@ -31,6 +31,40 @@ function chooseRandomHomes(homes, count) {
   return shuffled.slice(0, count);
 }
 
+function normalizeSearchText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("da-DK");
+}
+
+function matchesHomeSearch(home, query) {
+  const terms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
+
+  if (terms.length === 0) {
+    return true;
+  }
+
+  const searchableText = [
+    home.address1,
+    home.address2,
+    home.postalcode,
+    home.city,
+    home.type,
+    home.energylabel,
+    home.description,
+    home.rooms,
+    home.price,
+    home.cost,
+    home.livingspace,
+  ]
+    .filter((value) => value != null)
+    .map(normalizeSearchText)
+    .join(" ");
+
+  return terms.every((term) => searchableText.includes(term));
+}
+
 export function HomeCard({ home }) {
   const imageUrl = getHomeImageUrl(
     home.thumbnail?.path || home.images?.[0]?.path,
@@ -94,9 +128,13 @@ export default function HomeListings({ limit = 4, showAll = false }) {
   const [homes, setHomes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
+    const query = showAll
+      ? new URLSearchParams(window.location.search).get("q")?.trim() || ""
+      : "";
 
     async function loadHomes() {
       try {
@@ -112,7 +150,17 @@ export default function HomeListings({ limit = 4, showAll = false }) {
           throw new Error("Boligdataene har et ugyldigt format.");
         }
 
-        setHomes(showAll ? result.data : chooseRandomHomes(result.data, limit));
+        setSearchTerm(query);
+
+        const availableHomes = showAll
+          ? result.data.filter((home) => matchesHomeSearch(home, query))
+          : result.data;
+
+        setHomes(
+          showAll
+            ? availableHomes
+            : chooseRandomHomes(availableHomes, limit),
+        );
       } catch (error) {
         if (error.name !== "AbortError") {
           setErrorMessage(
@@ -138,10 +186,20 @@ export default function HomeListings({ limit = 4, showAll = false }) {
       <div className="home-listings__inner">
         <div className="home-listings__heading">
           <h2 className="home-listings__title" id="home-listings-title">
-            {showAll ? "Alle boliger" : "Udvalgte Boliger"}
+            {searchTerm
+              ? "Søgeresultater"
+              : showAll
+                ? "Alle boliger"
+                : "Udvalgte Boliger"}
           </h2>
           <p className="home-listings__subtitle">
-            Se vores udvalg af boliger til salg, og find dit næste hjem.
+            {searchTerm
+              ? isLoading
+                ? `Søger efter “${searchTerm}”...`
+                : `Vi fandt ${homes.length} ${
+                    homes.length === 1 ? "bolig" : "boliger"
+                  } med søgningen “${searchTerm}”.`
+              : "Se vores udvalg af boliger til salg, og find dit næste hjem."}
           </p>
         </div>
 
@@ -161,17 +219,25 @@ export default function HomeListings({ limit = 4, showAll = false }) {
           </div>
         ) : (
           <p className="home-listings__message">
-            Der er ingen boliger til salg lige nu.
+            {searchTerm
+              ? `Vi fandt ingen boliger, der matcher “${searchTerm}”. Prøv en anden søgning.`
+              : "Der er ingen boliger til salg lige nu."}
           </p>
         )}
 
-        {!showAll && (
+        {!showAll ? (
           <div className="home-listings__actions">
             <Link className="home-listings__view-all" href="/salg">
               Se alle boliger
             </Link>
           </div>
-        )}
+        ) : searchTerm ? (
+          <div className="home-listings__actions">
+            <Link className="home-listings__view-all" href="/salg">
+              Vis alle boliger
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

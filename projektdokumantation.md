@@ -1,5 +1,10 @@
 # Din Mægler – projektdokumentation
 
+# Netlify link
+
+https://fw-dinmaegler-egil.netlify.app/
+
+
 ## Om projektet
 
 Din Mægler er en boligside, hvor besøgende kan finde boliger til salg, læse om

@@ -1,0 +1,138 @@
+.home-search {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 390px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 64px 24px;
+  background-color: #1d2b43;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+}
+
+.home-search__background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-position: center 52%;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.home-search__content {
+  width: min(940px, 100%);
+}
+
+.home-search__title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.home-search__subtitle {
+  margin: 14px 0 30px;
+  color: rgb(255 255 255 / 90%);
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+}
+
+.home-search__form {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.home-search__label {
+  display: block;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.home-search__input-row {
+  display: flex;
+  min-height: 66px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.home-search__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 66px;
+  border: 0;
+  padding: 0 20px;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  font-size: 15px;
+}
+
+.home-search__input::placeholder {
+  color: #858991;
+  opacity: 1;
+}
+
+.home-search__input:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: -4px;
+}
+
+.home-search__submit {
+  min-width: 132px;
+  border: 0;
+  background: #1d2b43;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+
+.home-search__submit:hover {
+  background: #344967;
+}
+
+.home-search__submit:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: -4px;
+}
+
+@media (max-width: 560px) {
+  .home-search {
+    min-height: 360px;
+    padding: 48px 16px;
+  }
+
+  .home-search__subtitle {
+    margin-bottom: 24px;
+  }
+
+  .home-search__input-row {
+    min-height: 0;
+    flex-direction: column;
+    gap: 8px;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .home-search__input {
+    min-height: 58px;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .home-search__submit {
+    min-height: 54px;
+    border-radius: 4px;
+  }
+}
