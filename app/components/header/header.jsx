@@ -4,24 +4,16 @@ import "./header.css"
 import Link from "next/link"
 import Image from "next/image"
 import { useSyncExternalStore } from "react"
-import { AUTH_CHANGE_EVENT, notifyAuthChange } from "../../lib/auth"
+import {
+   getIsLoggedIn,
+   getServerIsLoggedIn,
+   notifyAuthChange,
+   subscribeToAuthChanges,
+} from "../../lib/auth"
 import headerPhone from "../../../images/header-phone.png"
 import headerPlane from "../../../images/header-plane.png"
 import userIcon from "../../../images/user-icon.png"
 import dinMaeglerImage from "../../../images/din-maegler.jpg"
-
-function subscribeToAuthChanges(callback) {
-   window.addEventListener(AUTH_CHANGE_EVENT, callback)
-   return () => window.removeEventListener(AUTH_CHANGE_EVENT, callback)
-}
-
-function getIsLoggedIn() {
-   return Boolean(sessionStorage.getItem("authToken"))
-}
-
-function getServerIsLoggedIn() {
-   return false
-}
 
 export default function Header() {
    const isLoggedIn = useSyncExternalStore(
@@ -33,6 +25,7 @@ export default function Header() {
    function handleLogout() {
       sessionStorage.removeItem("authToken")
       notifyAuthChange()
+
    }
 
    return (
@@ -50,7 +43,7 @@ export default function Header() {
             </div>
             <div className="header-login">
                <Link
-                  href="/login"
+                  href={isLoggedIn ? "/" : "/login"}
                   onClick={isLoggedIn ? handleLogout : undefined}
                >
                   <Image src={userIcon} alt="person" />
@@ -60,22 +53,26 @@ export default function Header() {
          </article>
          <article className="bottom-header">
             <h3>
+               <Link href="/">
                <Image src={dinMaeglerImage} alt="logo" />
                <p>Din Mægler</p>
+               </Link>
             </h3>
             <ul>
                <Link href="/salg">
-               <li>Boliger til salg </li>
-            </Link>
-            <Link href="/maeglere">
-               <li>Mæglere</li>
-            </Link>
-            <Link href="/favoriter">
-               <li>Mine favoritter</li>
-            </Link>
-            <Link href="/kontakt">
-               <li>Kontakt os</li>
-            </Link>
+                  <li>Boliger til salg </li>
+               </Link>
+               <Link href="/maeglere">
+                  <li>Mæglere</li>
+               </Link>
+               {isLoggedIn && (
+                  <Link href="/favorites">
+                     <li>Mine favoritter</li>
+                  </Link>
+               )}
+               <Link href="/kontakt">
+                  <li>Kontakt os</li>
+               </Link>
             </ul>
          </article>
       </article>

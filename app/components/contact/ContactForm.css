@@ -1,0 +1,121 @@
+.contact-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 1px solid #e1e7ef;
+  padding: 22px;
+  background: #fff;
+}
+
+.contact-form__title {
+  margin: 0 0 2px;
+  color: #29364b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.contact-form__field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.contact-form__field label {
+  color: #454c58;
+  font-size: 12px;
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e1e7ef;
+  border-radius: 2px;
+  padding: 10px 11px;
+  background: #fff;
+  color: #27364f;
+  font: inherit;
+  font-size: 12px;
+}
+
+.contact-form__field input {
+  min-height: 38px;
+}
+
+.contact-form__field textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: #9aa1ab;
+}
+
+.contact-form__field input:focus-visible,
+.contact-form__field textarea:focus-visible,
+.contact-form__checkbox input:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: 2px;
+}
+
+.contact-form__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #626873;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.contact-form__checkbox input {
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+}
+
+.contact-form__submit {
+  justify-self: start;
+  min-height: 38px;
+  border: 0;
+  border-radius: 2px;
+  padding: 0 17px;
+  background: #1d2b43;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: background-color 150ms ease;
+}
+
+.contact-form__submit:hover {
+  background: #344967;
+}
+
+.contact-form__submit:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: 3px;
+}
+
+.contact-form__feedback {
+  margin: 0;
+  color: #3c674c;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .contact-form {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .contact-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

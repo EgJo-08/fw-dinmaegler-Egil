@@ -1,0 +1,208 @@
+.home-listings {
+  padding: 48px 24px 64px;
+  background: #f7f8fb;
+  color: #27364f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.home-listings__inner {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+}
+
+.home-listings__heading {
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.home-listings__title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.home-listings__subtitle {
+  max-width: 470px;
+  margin: 10px auto 0;
+  color: #6f7785;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.home-listings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.home-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(34 53 79 / 8%);
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.home-card-link {
+  display: block;
+  min-width: 0;
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-card-link:hover .home-card {
+  box-shadow: 0 12px 26px rgb(34 53 79 / 14%);
+  transform: translateY(-2px);
+}
+
+.home-card-link:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: 3px;
+}
+
+.home-card__image {
+  position: relative;
+  aspect-ratio: 2.35;
+  overflow: hidden;
+  background: #e8edf2;
+}
+
+.home-card__image img {
+  object-fit: cover;
+}
+
+.home-card__content {
+  padding: 14px 16px 12px;
+}
+
+.home-card__address {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #222b3a;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-card__location {
+  margin: 0 0 9px;
+  color: #666d79;
+  font-size: 14px;
+}
+
+.home-card__summary {
+  margin: 0;
+  padding-bottom: 10px;
+  color: #303846;
+  font-size: 14px;
+}
+
+.home-card__footer {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #e6e9ee;
+  padding-top: 9px;
+}
+
+.home-card__features {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  color: #565e6b;
+  font-size: 13px;
+}
+
+.home-card__energy-label {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  background: var(--energy-label-color);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-card__price {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #252d3a;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-listings__message {
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  color: #475569;
+  text-align: center;
+}
+
+.home-listings__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.home-listings__view-all {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  padding: 0 22px;
+  background: #1d2b43;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.home-listings__view-all:hover {
+  background: #344967;
+}
+
+.home-listings__view-all:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .home-listings {
+    padding: 40px 16px 48px;
+  }
+
+  .home-listings__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-card__image {
+    aspect-ratio: 1.8;
+  }
+
+  .home-card__content {
+    padding: 13px 14px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-card__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

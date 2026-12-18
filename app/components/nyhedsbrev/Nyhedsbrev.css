@@ -1,0 +1,146 @@
+.newsletter {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 48px 24px;
+  background-color: #1d2b43;
+  color: #fff;
+}
+
+.newsletter__background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-position: center 48%;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.newsletter__content {
+  display: grid;
+  width: min(1080px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.newsletter__title {
+  max-width: 520px;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.newsletter__form-wrapper {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+
+.newsletter__form {
+  display: flex;
+  min-width: 0;
+  min-height: 70px;
+  align-items: center;
+  border-radius: 4px;
+  background: #fff;
+  color: #1d2b43;
+}
+
+.newsletter__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 70px;
+  border: 0;
+  border-radius: inherit;
+  padding: 0 20px;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  font-size: 16px;
+}
+
+.newsletter__input::placeholder {
+  color: #858991;
+  opacity: 1;
+}
+
+.newsletter__input:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: -4px;
+}
+
+.newsletter__submit {
+  display: grid;
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  place-items: center;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  color: #1d2b43;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.newsletter__submit svg {
+  width: 30px;
+  height: 30px;
+}
+
+.newsletter__submit:hover:not(:disabled) {
+  background: #1d2b43;
+  color: #fff;
+}
+
+.newsletter__submit:focus-visible {
+  outline: 2px solid #52657f;
+  outline-offset: -4px;
+}
+
+.newsletter__submit:disabled,
+.newsletter__input:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.newsletter__feedback {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.newsletter__feedback--success {
+  color: #e2f5e8;
+}
+
+.newsletter__feedback--error {
+  color: #ffe0dc;
+}
+
+.newsletter__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 820px) {
+  .newsletter__content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

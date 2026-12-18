@@ -1,5 +1,5 @@
 .footer-article{
-    background: linear-gradient(to bottom, #F8F8FB 70%, #fff 70%);
+    background: linear-gradient(to bottom, #F8F8FB 80%, #fff 80%);
     display: grid;
     grid-template-columns: 444px max-content;
     grid-template-rows: 3fr;

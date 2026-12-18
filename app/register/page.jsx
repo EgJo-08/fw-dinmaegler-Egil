@@ -1,7 +1,9 @@
 "use client";
-
+import "./register.css"
 import Link from "next/link";
 import { useState } from "react";
+import Image from "next/image";
+import registerBackground from "../../images/register-background.png";
 
 const registerUrl = "https://dinmaegler.up.railway.app/auth/register";
 
@@ -68,8 +70,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <article>
-      <h1>Opret bruger hos Din Mægler</h1>
+    <article className="register-wrapper">
+        <article className="register-header">
+            <Image src={registerBackground} alt="background"/>
+            <h2>opret bruger</h2>
+        </article>
+    <article className="register">
+      <h2>Opret bruger hos Din Mægler</h2>
 
       {success ? (
         <p role="status">
@@ -77,7 +84,7 @@ export default function RegisterPage() {
         </p>
       ) : (
         <form onSubmit={handleSubmit}>
-          <div>
+          <div className="form-flex">
             <label htmlFor="name">Fulde navn</label>
             <input
               id="name"
@@ -89,7 +96,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="form-flex">
             <label htmlFor="email">Email adresse</label>
             <input
               id="email"
@@ -101,7 +108,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="form-flex">
             <label htmlFor="password">Password</label>
             <input
               id="password"
@@ -114,7 +121,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div>
+          <div className="form-flex">
             <label htmlFor="confirmPassword">Bekræft password</label>
             <input
               id="confirmPassword"
@@ -134,6 +141,7 @@ export default function RegisterPage() {
           </button>
         </form>
       )}
+      </article>
     </article>
   );
 }

@@ -1,9 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import registerBackground from "../../images/register-background.png";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { notifyAuthChange } from "../lib/auth";
+import "./login.css"
 
 const loginUrl = "https://dinmaegler.up.railway.app/auth/login";
 
@@ -70,44 +73,57 @@ export default function LogIn() {
   }
 
   return (
-    <article>
-      <h1>Log ind på din konto</h1>
+    <article className="login-wrapper">
+      <article className="login-header">
+        <Image src={registerBackground} alt="background" />
+        <h2>log ind</h2>
+      </article>
+      <article className="login">
+        <h1>Log ind på din konto</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="Email"
-            autoComplete="email"
-            required
-          />
-        </div>
+        <form onSubmit={handleSubmit}>
+          <div className="form-flex">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Email"
+              autoComplete="email"
+              required
+            />
+          </div>
 
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            placeholder="Password"
-            autoComplete="current-password"
-            required
-          />
-        </div>
+          <div className="form-flex">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
 
-        {errorMessage && <p role="alert">{errorMessage}</p>}
+          {errorMessage && <p role="alert">{errorMessage}</p>}
 
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Logger ind..." : "Log ind"}
-        </button>
-      </form>
-
-      <p>
-        Har du ikke en konto? <Link href="/register">Opret bruger.</Link>
-      </p>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Logger ind..." : "Log ind"}
+          </button>
+        </form>
+        <section className="social-login">
+          <p>Log ind med</p>
+          <div className="social-login-buttons">
+            <button className="social-google">Google</button>
+            <button className="social-facebook">Facebook</button>
+            <button className="social-twitter">Twitter</button>
+          </div>
+        </section>
+        <p className="login-register-link">
+          Har du ikke en konto? <Link href="/register">Opret bruger.</Link>
+        </p>
+      </article>
     </article>
   );
 }

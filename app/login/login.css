@@ -1,0 +1,107 @@
+.login-header{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.login-header img{
+    grid-area: 1 / 1;
+    z-index: 0;
+    filter: brightness(30%);
+}
+
+.login-header h2{
+    text-transform: uppercase;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    color: #fff;
+    font-size: 60px;
+}
+
+.login{
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    max-width: 920px;
+    width: 100%;
+    margin-top: 120px;
+    margin-bottom: 120px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+.login h1{
+    text-align: center;
+    font-size: 30px;
+    line-height: 42px;
+}
+
+.login form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-flex{
+    display: flex;
+    flex-direction: column;
+    width: 540px;
+}
+
+.form-flex label{
+    font-size: 18px;
+    line-height: 30px;
+}
+
+.form-flex input{
+    height: 60px;
+}
+
+.form-flex input::placeholder{
+    font-size: 18px;
+}
+
+.login form > button{
+    max-width: 540px;
+    width: 100%;
+    height: 60px;
+    margin-top: 24px;
+    margin-bottom: 2%;
+    background-color: #162A41;
+    color: #fff;
+}
+
+.social-login{
+    align-self: center;
+    width: 540px;
+}
+
+.social-login-buttons{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px
+}
+
+.social-login-buttons button{
+    height: 60px;
+    border: 0;
+    color: #fff;
+}
+
+.social-google{
+    background-color: #e74c3c;
+}
+
+.social-facebook{
+    background-color: #4267b2;
+}
+
+.social-twitter{
+    background-color: #162A41;
+}
+
+.login-register-link{
+    text-align: center;
+    margin-bottom: 5%;
+}

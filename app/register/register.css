@@ -1,0 +1,73 @@
+.register-header{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+.register-header img{
+    grid-area: 1 / 1;
+    z-index: 0;
+    filter: brightness(30%);
+}
+
+.register-header h2{
+    text-transform: uppercase;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    color: #fff;
+    font-size: 60px;
+}
+
+.register{
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    max-width: 920px;
+    width: 100%;
+    margin-bottom: 120px;
+    margin-top: 120px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+.register h2{
+    text-align: center;
+    font-size: 30px;
+    line-height: 42px;
+    
+}
+
+.register form button{
+    max-width: 540px;
+    width: 100%;
+    height: 60px;
+    background-color: #162A41;
+    color: #fff;
+    margin-top: 24px;
+    margin-bottom: 5%;
+}
+.register form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-flex{
+    display: flex;
+    flex-direction: column;
+    width: 540px;
+    justify-self: center;
+}
+
+.form-flex label{
+    font-size: 18px;
+    line-height: 30px;
+}
+
+.form-flex input{
+    height: 60px;
+}
+.form-flex input::placeholder{
+    font-size: 18px;
+}
